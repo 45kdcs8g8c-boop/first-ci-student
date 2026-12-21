@@ -1,0 +1,32 @@
+name: First CI
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      x:
+        description: "Значение x (0 или 1)"
+        required: true
+        default: "1"
+        type: choice
+        options:
+          - "1"
+          - "0"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Run check
+        run: python check.py --x "${{ inputs.x || '1' }}"
